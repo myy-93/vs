@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林间小径 | 个人博客</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f7fa;   
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1f2d3d;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .blog-header {
+            padding: 2rem 2rem 1rem 2rem;
+            border-bottom: 1px solid #e9edf2;
+            background-color: #ffffff;
+        }
+
+        .blog-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #2c3e4e;
+            margin-bottom: 0.25rem;
+        }
+
+        .blog-title a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .blog-tagline {
+            color: #5b6f82;
+            font-size: 0.95rem;
+            margin-top: 6px;
+            border-left: 3px solid #8fc1d4;
+            padding-left: 12px;
+        }
+
+        .nav-menu {
+            margin-top: 1.2rem;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3a5468;
+            font-size: 1rem;
+            transition: color 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-menu a:hover {
+            color: #2c7da0;
+            border-bottom-color: #2c7da0;
+        }
+
+        .nav-menu .active {
+            color: #2c7da0;
+            border-bottom-color: #2c7da0;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem 2rem 2rem 2rem;
+            background-color: #ffffff;
+        }
+
+        
+        .main-content {
+            flex: 2.5;
+            min-width: 220px;
+        }
+
+        
+        .sidebar {
+            flex: 1.2;
+            min-width: 200px;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+            border: 1px solid #eff3f6;
+        }
+
+        .post-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #6c86a3;
+            margin-bottom: 0.75rem;
+            align-items: center;
+        }
+
+        .post-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .post-category {
+            background-color: #eef2f7;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c7da0;
+        }
+
+        .post-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0.5rem 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        .post-title a {
+            text-decoration: none;
+            color: #1e2f3b;
+            transition: color 0.2s;
+        }
+
+        .post-title a:hover {
+            color: #2c7da0;
+        }
+
+        .post-excerpt {
+            color: #33475b;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2c7da0;
+            text-decoration: none;
+            border-bottom: 1px solid #cbdde6;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .read-more:hover {
+            color: #1f5e7e;
+            border-bottom-color: #1f5e7e;
+        }
+        .sidebar-widget {
+            background-color: #fafcfd;
+            border-radius: 20px;
+            padding: 1.3rem 1.3rem 1.5rem 1.3rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s;
+        }
+
+        .sidebar-widget:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e1e9f0;
+            display: inline-block;
+            color: #2c3e4e;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            background-color: #cbdde6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #5f7f9c;
+        }
+
+        .about-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .about-bio {
+            font-size: 0.85rem;
+            color: #4a627a;
+            line-height: 1.5;
+            margin-top: 0.5rem;
+        }
+
+       
+        .search-form {
+            display: flex;
+            margin-top: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #dce5ec;
+            border-radius: 40px 0 0 40px;
+            background-color: white;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #2c7da0;
+        }
+
+        .search-btn {
+            background-color: #eef2f7;
+            border: 1px solid #dce5ec;
+            border-left: none;
+            padding: 0 1rem;
+            border-radius: 0 40px 40px 0;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2c7da0;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #e2e9f0;
+        }
+
+        .category-list, .recent-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .category-list li, .recent-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-list a, .recent-list a {
+            text-decoration: none;
+            color: #3a5468;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .category-list a:hover, .recent-list a:hover {
+            color: #2c7da0;
+            text-decoration: underline;
+        }
+
+        .recent-date {
+            font-size: 0.7rem;
+            color: #7f98af;
+            margin-left: auto;
+        }
+
+        .category-count {
+            background-color: #eef2f7;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            color: #4f6f8f;
+        }
+
+        .blog-footer {
+            background-color: #f8fafc;
+            border-top: 1px solid #e9edf2;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: #5f7c9c;
+        }
+
+        .footer-links {
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #4f6f8f;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #2c7da0;
+        }
+
+        hr {
+            margin: 0.5rem 0;
+            border: none;
+            border-top: 1px solid #e9edf2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 博客头部 -->
+    <header class="blog-header">
+        <div class="blog-title">
+            <a href="#">林间小径</a>
+        </div>
+        <div class="blog-tagline">
+            记录思考 · 分享成长 · 温柔的技术随想
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#" class="active">首页</a></li>
+                <li><a href="#">技术笔记</a></li>
+                <li><a href="#">生活随想</a></li>
+                <li><a href="#">关于我</a></li>
+                <li><a href="#">归档</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主内容区：左侧文章列表 + 右侧边栏 -->
+    <div class="content-wrapper">
+        <!-- 左侧博客文章区域 -->
+        <main class="main-content">
+            <!-- 文章卡片 1 -->
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="post-date">📅 2026年3月28日</span>
+                    <span class="post-category">CSS学习</span>
+                    <span>💬 5 条评论</span>
+                </div>
+                <h2 class="post-title">
+                    <a href="#">从零开始：初学者的CSS布局指南</a>
+                </h2>
+                <p class="post-excerpt">
+                    对于刚接触CSS的朋友，布局往往是第一个小难关。本文用最朴素的flex和盒模型带你轻松实现两栏、三栏布局，告别混乱的浮动。不需要任何框架，手写代码也能搭建优雅博客……
+                </p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </article>
+
+            <!-- 文章卡片 2 -->
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="post-date">📅 2026年3月20日</span>
+                    <span class="post-category">前端杂谈</span>
+                    <span>💬 12 条评论</span>
+                </div>
+                <h2 class="post-title">
+                    <a href="#">设计感与简洁的平衡：个人博客风格思考</a>
+                </h2>
+                <p class="post-excerpt">
+                    个人博客不仅记录技术，更是表达审美的窗口。如何用最简单干净的CSS创造出舒适阅读体验？从字体、间距到卡片阴影的细微处理，这些技巧能让你的博客瞬间提升气质……
+                </p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </article>
+
+            <!-- 文章卡片 3 -->
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="post-date">📅 2026年3月12日</span>
+                    <span class="post-category">学习心得</span>
+                    <span>💬 3 条评论</span>
+                </div>
+                <h2 class="post-title">
+                    <a href="#">坚持写博客半年，我收获了什么？</a>
+                </h2>
+                <p class="post-excerpt">
+                    写博客不仅是对知识的二次梳理，更能链接到许多志同道合的朋友。半年里从无人问津到慢慢有了固定读者，这种正向反馈激励着我持续输出。分享我的心路历程与笔记习惯……
+                </p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </article>
+
+            <!-- 文章卡片 4 - 增加一点内容，体现博客活跃 -->
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="post-date">📅 2026年3月5日</span>
+                    <span class="post-category">资源推荐</span>
+                    <span>💬 8 条评论</span>
+                </div>
+                <h2 class="post-title">
+                    <a href="#">手写HTML/CSS必收藏的实用工具与灵感网站</a>
+                </h2>
+                <p class="post-excerpt">
+                    有时一个配色灵感或简单布局就能让博客焕然一新。分享几个我常用的无框架设计资源，包括配色方案、免费图标占位以及代码片段，帮助初学者更快写出漂亮的静态页面……
+                </p>
+                <a href="#" class="read-more">阅读全文 →</a>
+            </article>
+        </main>
+
+        <!-- 右侧边栏区域 -->
+        <aside class="sidebar">
+            <!-- 关于我 widget -->
+            <div class="sidebar-widget">
+                <div class="about-content">
+                    <div class="avatar">🌿</div>
+                    <div class="about-name">林川</div>
+                    <div class="about-bio">
+                        前端开发爱好者，喜欢简洁设计，热爱记录技术与生活。相信好的博客就像林间小径，宁静但有力量。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索框 widget (仅样式，无功能) -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">🔍 探索博客</h3>
+                <div class="search-form">
+                    <input type="text" class="search-input" placeholder="搜索文章...">
+                    <button class="search-btn">搜索</button>
+                </div>
+            </div>
+
+            <!-- 分类目录 widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">📂 分类目录</h3>
+                <ul class="category-list">
+                    <li><span>📘</span> <a href="#">CSS / 样式</a> <span class="category-count">6</span></li>
+                    <li><span>📗</span> <a href="#">HTML基础</a> <span class="category-count">4</span></li>
+                    <li><span>📙</span> <a href="#">前端杂谈</a> <span class="category-count">5</span></li>
+                    <li><span>📕</span> <a href="#">学习笔记</a> <span class="category-count">8</span></li>
+                    <li><span>☕</span> <a href="#">生活随想</a> <span class="category-count">3</span></li>
+                </ul>
+            </div>
+
+            <!-- 近期文章 widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">📌 近期文章</h3>
+                <ul class="recent-list">
+                    <li>
+                        <span>📄</span> <a href="#">CSS Grid 简易入门</a>
+                        <span class="recent-date">03-28</span>
+                    </li>
+                    <li>
+                        <span>📄</span> <a href="#">打造舒服的阅读宽度</a>
+                        <span class="recent-date">03-22</span>
+                    </li>
+                    <li>
+                        <span>📄</span> <a href="#">伪类与伪元素实用小技巧</a>
+                        <span class="recent-date">03-18</span>
+                    </li>
+                    <li>
+                        <span>📄</span> <a href="#">博客部署与托管推荐</a>
+                        <span class="recent-date">03-10</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 社交/友情链接 轻量模块 -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">✨ 友情链接</h3>
+                <ul class="category-list" style="margin-top: 5px;">
+                    <li>🔗 <a href="#">静思笔记</a></li>
+                    <li>🔗 <a href="#">前端小酒馆</a></li>
+                    <li>🔗 <a href="#">码上开花</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 页脚部分 -->
+    <footer class="blog-footer">
+        <div class="footer-links">
+            <a href="#">首页</a>
+            <a href="#">关于我</a>
+            <a href="#">友情链接</a>
+            <a href="#">RSS订阅</a>
+        </div>
+        <p>© 2026 林间小径 | 保持热爱，手写代码 · 纯粹博客</p>
+        <p style="margin-top: 8px; font-size:0.7rem;">✨ 只用 HTML / CSS 构建，无任何框架</p>
+    </footer>
+</div>
+
+</body>
+</html>
